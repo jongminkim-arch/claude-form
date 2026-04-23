@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 사용 신청 — Wyatt Corp</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #F5F3EE; --surface: #FFFFFF; --border: #E2DDD6;
+    --border-focus: #2C2C2C; --text-primary: #1A1A1A;
+    --text-secondary: #6B6560; --text-muted: #A09B94;
+    --accent: #1A1A1A; --success: #2D6A4F; --error: #C0392B;
+  }
+  body { background: var(--bg); font-family: 'Noto Sans KR', sans-serif; color: var(--text-primary); min-height: 100vh; padding: 40px 20px 80px; }
+  .container { max-width: 680px; margin: 0 auto; }
+  .header { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1.5px solid var(--border); }
+  .header-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .header h1 { font-family: 'DM Serif Display', serif; font-size: 32px; font-weight: 400; color: var(--text-primary); line-height: 1.25; margin-bottom: 10px; }
+  .header p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; }
+  .section-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; margin-top: 36px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  label { font-size: 12px; font-weight: 500; color: var(--text-secondary); letter-spacing: 0.02em; }
+  label .req { color: var(--error); margin-left: 2px; }
+  input, select, textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 6px; font-family: 'Noto Sans KR', sans-serif; font-size: 13.5px; color: var(--text-primary); background: var(--surface); transition: border-color 0.15s, box-shadow 0.15s; outline: none; -webkit-appearance: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(26,26,26,0.06); }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); font-size: 13px; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A09B94' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; cursor: pointer; }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+  .score-group { display: flex; flex-direction: column; gap: 12px; }
+  .score-item { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; padding: 12px 16px; transition: border-color 0.15s; }
+  .score-item:focus-within { border-color: var(--border-focus); }
+  .score-label { flex: 1; font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .score-sub { font-size: 11px; color: var(--text-muted); font-weight: 400; display: block; margin-top: 2px; }
+  .score-stars { display: flex; gap: 5px; }
+  .score-stars label { font-size: 20px; cursor: pointer; color: #D5D0C8; transition: color 0.1s; user-select: none; padding: 0; margin: 0; letter-spacing: 0; }
+  .score-stars label.active { color: #F4A926; }
+  .score-value { font-size: 13px; font-weight: 700; color: var(--text-muted); min-width: 16px; text-align: center; }
+  .submit-area { margin-top: 40px; display: flex; align-items: center; gap: 16px; }
+  .btn-submit { flex: 1; padding: 14px 28px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.15s, transform 0.1s; }
+  .btn-submit:hover { background: #333; }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+  .btn-reset { padding: 14px 20px; background: transparent; color: var(--text-muted); border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.15s; }
+  .btn-reset:hover { border-color: var(--border-focus); color: var(--text-primary); }
+  .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px); padding: 14px 24px; border-radius: 10px; font-size: 13.5px; font-weight: 500; box-shadow: 0 8px 32px rgba(0,0,0,0.15); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); z-index: 999; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--success); color: #fff; }
+  .toast.error { background: var(--error); color: #fff; }
+  .config-banner { background: #FFF8E7; border: 1.5px solid #F4A926; border-radius: 8px; padding: 12px 16px; margin-bottom: 28px; font-size: 12.5px; color: #7A5C00; line-height: 1.6; }
+  .config-input-row { display: flex; gap: 8px; margin-top: 10px; }
+  .config-input-row input { flex: 1; padding: 8px 12px; font-size: 12px; border-color: #F4A926; }
+  .config-input-row button { padding: 8px 16px; background: #F4A926; color: #fff; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .config-saved { display: none; align-items: center; gap: 6px; font-size: 12px; color: var(--success); font-weight: 600; margin-top: 8px; }
+  @media (max-width: 520px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .header h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-eyebrow">Wyatt Corp · AI Tools</div>
+    <h1>Claude 사용 신청</h1>
+    <p>클로드 도입 대상자 검토를 위한 정보를 입력해 주세요.<br>제출된 내용은 검토 후 순차적으로 안내드립니다.</p>
+  </div>
+ 
+  <div class="config-banner">
+    <strong>⚙️ 구글 시트 연동 설정</strong> — Apps Script 웹앱 URL을 입력하세요.
+    <div class="config-input-row">
+      <input type="text" id="scriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      <button onclick="saveScriptUrl()">저장</button>
+    </div>
+    <div class="config-saved" id="urlSaved">✓ URL 저장됨 — 제출 시 시트에 자동 기록됩니다</div>
+  </div>
+ 
+  <div class="section-label">기본 정보</div>
+ 
+  <div class="field">
+    <label>이름 <span class="req">*</span></label>
+    <input type="text" id="name" placeholder="홍길동" />
+  </div>
+ 
+  <div class="grid-3">
+    <div class="field">
+      <label>실 <span class="req">*</span></label>
+      <input type="text" id="division" placeholder="예: 경영전략실" />
+    </div>
+    <div class="field">
+      <label>팀</label>
+      <input type="text" id="team" placeholder="예: 기획팀" />
+    </div>
+    <div class="field">
+      <label>파트</label>
+      <input type="text" id="part" placeholder="예: 전략파트" />
+    </div>
+  </div>
+ 
+  <div class="grid-2">
+    <div class="field">
+      <label>직책</label>
+      <input type="text" id="jobTitle" placeholder="예: 팀장" />
+    </div>
+    <div class="field">
+      <label>직급 <span class="req">*</span></label>
+      <select id="jobGrade">
+        <option value="">선택</option>
+        <option>사원</option><option>주임</option><option>대리</option>
+        <option>과장</option><option>차장</option><option>부장</option>
+        <option>이사</option><option>부사장</option><option>대표이사</option>
+      </select>
+    </div>
+  </div>
+ 
+  <div class="section-label">검토 지표</div>
+ 
+  <div class="score-group">
+    <div class="score-item">
+      <div class="score-label">전사 임팩트<span class="score-sub">업무 결과가 전사에 미치는 영향 범위</span></div>
+      <div class="score-stars" id="stars-impact"></div>
+      <div class="score-value" id="val-impact">—</div>
+      <input type="hidden" id="impact" value="" />
+    </div>
+    <div class="score-item">
+      <div class="score-label">전파력<span class="score-sub">클로드 활용 노하우 전파 가능성</span></div>
+      <div class="score-stars" id="stars-spread"></div>
+      <div class="score-value" id="val-spread">—</div>
+      <input type="hidden" id="spread" value="" />
+    </div>
+    <div class="score-item">
+      <div class="score-label">업무 적합도<span class="score-sub">AI 도구 활용에 적합한 업무 비중</span></div>
+      <div class="score-stars" id="stars-fitness"></div>
+      <div class="score-value" id="val-fitness">—</div>
+      <input type="hidden" id="fitness" value="" />
+    </div>
+  </div>
+ 
+  <div class="section-label" style="margin-top:28px;">기타</div>
+  <div class="field">
+    <label>비고</label>
+    <textarea id="note" placeholder="추가로 전달할 내용을 자유롭게 입력해 주세요."></textarea>
+  </div>
+ 
+  <div class="submit-area">
+    <button class="btn-reset" onclick="resetForm()">초기화</button>
+    <button class="btn-submit" id="submitBtn" onclick="submitForm()">신청서 제출하기</button>
+  </div>
+</div>
+ 
+<div class="toast" id="toast"></div>
+ 
+<script>
+  const scoreFields = [
+    { starsId: 'stars-impact',  valId: 'val-impact',  hiddenId: 'impact' },
+    { starsId: 'stars-spread',  valId: 'val-spread',  hiddenId: 'spread' },
+    { starsId: 'stars-fitness', valId: 'val-fitness', hiddenId: 'fitness' },
+  ];
+ 
+  scoreFields.forEach(({ starsId, valId, hiddenId }) => {
+    const container = document.getElementById(starsId);
+    for (let i = 1; i <= 5; i++) {
+      const lbl = document.createElement('label');
+      lbl.textContent = '★';
+      lbl.dataset.val = i;
+      container.appendChild(lbl);
+    }
+    const labels = container.querySelectorAll('label');
+    const valEl = document.getElementById(valId);
+    const hidden = document.getElementById(hiddenId);
+ 
+    labels.forEach((lbl, i) => {
+      lbl.addEventListener('mouseover', () => labels.forEach((l, j) => l.classList.toggle('active', j <= i)));
+      lbl.addEventListener('click', () => {
+        const val = parseInt(lbl.dataset.val);
+        hidden.value = val;
+        valEl.textContent = val;
+        valEl.style.color = '#F4A926';
+        labels.forEach((l, j) => l.classList.toggle('active', j < val));
+      });
+    });
+ 
+    container.addEventListener('mouseleave', () => {
+      const cur = parseInt(hidden.value) || 0;
+      labels.forEach((l, j) => l.classList.toggle('active', j < cur));
+    });
+  });
+ 
+  let SCRIPT_URL = '';
+ 
+  function saveScriptUrl() {
+    const url = document.getElementById('scriptUrl').value.trim();
+    if (!url.startsWith('https://script.google.com')) {
+      showToast('올바른 Apps Script URL을 입력해 주세요.', 'error'); return;
+    }
+    SCRIPT_URL = url;
+    const saved = document.getElementById('urlSaved');
+    saved.style.display = 'flex';
+    showToast('URL이 저장되었습니다.', 'success');
+  }
+ 
+  async function submitForm() {
+    const name     = document.getElementById('name').value.trim();
+    const division = document.getElementById('division').value.trim();
+    const grade    = document.getElementById('jobGrade').value;
+    const impact   = document.getElementById('impact').value;
+    const spread   = document.getElementById('spread').value;
+    const fitness  = document.getElementById('fitness').value;
+ 
+    if (!name || !division || !grade) { showToast('이름, 실, 직급은 필수 항목입니다.', 'error'); return; }
+    if (!impact || !spread || !fitness) { showToast('검토 지표 3가지를 모두 선택해 주세요.', 'error'); return; }
+    if (!SCRIPT_URL) { showToast('상단에서 구글 시트 URL을 먼저 저장해 주세요.', 'error'); return; }
+ 
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = '제출 중...';
+ 
+    const payload = {
+      이름: name, 실: division,
+      팀: document.getElementById('team').value.trim(),
+      파트: document.getElementById('part').value.trim(),
+      직책: document.getElementById('jobTitle').value.trim(),
+      직급: grade, 전사임팩트: impact, 전파력: spread, 업무적합도: fitness,
+      비고: document.getElementById('note').value.trim(),
+      제출일시: new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })
+    };
+ 
+    try {
+      await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      showToast('신청이 완료되었습니다!', 'success');
+      resetForm();
+    } catch(e) {
+      showToast('제출 중 오류가 발생했습니다. 다시 시도해 주세요.', 'error');
+    } finally {
+      btn.disabled = false; btn.textContent = '신청서 제출하기';
+    }
+  }
+ 
+  function resetForm() {
+    ['name','division','team','part','jobTitle','note'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('jobGrade').value = '';
+    scoreFields.forEach(({ starsId, valId, hiddenId }) => {
+      document.getElementById(hiddenId).value = '';
+      const valEl = document.getElementById(valId);
+      valEl.textContent = '—'; valEl.style.color = '';
+      document.getElementById(starsId).querySelectorAll('label').forEach(l => l.classList.remove('active'));
+    });
+  }
+ 
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = `toast ${type}`;
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
